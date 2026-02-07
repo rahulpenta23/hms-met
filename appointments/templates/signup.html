@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hospital Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: #eef3fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main Card */
+.login-card {
+    width: 900px;
+    height: 500px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+/* Left Signup Form */
+.login-left {
+    width: 40%;
+    padding: 50px 40px;
+}
+
+.login-left h2 {
+    margin-bottom: 10px;
+    color: #1f2c5c;
+}
+
+.login-left p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Input Fields */
+.input-box {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #3f66ff;
+    border: none;
+    color: white;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #2d55f0;
+}
+
+/* Login Link */
+.login-link {
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.login-link a {
+    color: #3f66ff;
+    text-decoration: none;
+}
+
+/* Right Image */
+.login-right {
+    width: 60%;
+    background: #f3f7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+
+    .login-card {
+        flex-direction: column;
+        height: auto;
+        width: 95%;
+    }
+
+    .login-left,
+    .login-right {
+        width: 100%;
+    }
+
+    .login-right img {
+        height: 300px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <!-- LEFT SIGNUP FORM -->
+
+    <div class="login-left">
+
+        <h2>Signup</h2>
+
+        <p>Create your hospital account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input class="input-box" 
+                   type="text" 
+                   name="username" 
+                   placeholder="Username" 
+                   required>
+
+            <input class="input-box" 
+                   type="password" 
+                   name="password" 
+                   placeholder="Password" 
+                   required>
+
+            <button class="login-btn" type="submit">
+                Signup
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account? 
+            <a href="/login">Login</a>
+        </div>
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+
+    <div class="login-right">
+
+<img src="https://img.freepik.com/free-vector/medicine-login-concept-illustration_114360-9281.jpg">
+
+    </div>
+
+</div>
+
+</body>
+</html>
